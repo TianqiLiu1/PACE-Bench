@@ -1,0 +1,16 @@
+{
+  "changed_files": [
+    {
+      "path": "src/board_state.py",
+      "change_type": "modified",
+      "additions": 21,
+      "deletions": 3
+    },
+    {
+      "path": "tests/test_board_state.py",
+      "change_type": "modified",
+      "additions": 18,
+      "deletions": 2
+    }
+  ]
+}

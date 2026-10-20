@@ -1,0 +1,130 @@
+{
+  "messages": [
+    {
+      "message_id": "message_001",
+      "sequence": 1,
+      "role": "user",
+      "stage": "initial_request",
+      "content": "Our benefit system is migrating from the legacy service to the new service. Move the existing base-benefit query to renderNew. The delivery entry is renderXfqDeliveryData. Read the code, background, and attached migration mapping, then clarify the requirements first."
+    },
+    {
+      "message_id": "message_002",
+      "sequence": 2,
+      "role": "assistant",
+      "stage": "discussion",
+      "content": "I will first read the migration table to consolidate the original requirements."
+    },
+    {
+      "message_id": "message_003",
+      "sequence": 3,
+      "role": "user",
+      "stage": "clarification",
+      "content": "Besides queryNormalCc in renderXfqDeliveryData, actionHandler.handleDeliveryAction(actionContext) also needs to change. Different sources return different structures. Keep new-source and legacy conversion in separate methods within the same class."
+    },
+    {
+      "message_id": "message_004",
+      "sequence": 4,
+      "role": "user",
+      "stage": "clarification",
+      "content": "renderModuleVO is already used by queryRenderNew. You need a new field."
+    },
+    {
+      "message_id": "message_005",
+      "sequence": 5,
+      "role": "assistant",
+      "stage": "discussion",
+      "content": "The queryNormalCc result needs its own context field, such as queryNormalCcResult; it cannot reuse renderModuleVO. New and legacy conversions must be separated."
+    },
+    {
+      "message_id": "message_006",
+      "sequence": 6,
+      "role": "user",
+      "stage": "clarification",
+      "content": "Discovery also supports ordinary additional benefits through queryNormalAddition; migrate that source to queryNormalCc as well."
+    },
+    {
+      "message_id": "message_007",
+      "sequence": 7,
+      "role": "user",
+      "stage": "clarification",
+      "content": "Ordinary additional-benefit claim maps to follow-up/additional claim, and its direct grant maps to follow-up/additional direct grant."
+    },
+    {
+      "message_id": "message_008",
+      "sequence": 8,
+      "role": "user",
+      "stage": "clarification",
+      "content": "Use one shared design for all four placements. Add queryNormalCc to the existing decision configuration and convert results in handleDeliveryAction using the parameters and new context field. Existing cohort configuration handles rollout; it is outside this implementation scope."
+    },
+    {
+      "message_id": "message_009",
+      "sequence": 9,
+      "role": "user",
+      "stage": "clarification",
+      "content": "queryNormalCcParams has only four parameters. Your design describes it incorrectly."
+    },
+    {
+      "message_id": "message_010",
+      "sequence": 10,
+      "role": "user",
+      "stage": "clarification",
+      "content": "bizType must be fixed to normal_cc rather than taken from actionDecideConfig.getBizType()."
+    },
+    {
+      "message_id": "message_011",
+      "sequence": 11,
+      "role": "user",
+      "stage": "clarification",
+      "content": "Add optional activityId to queryNormalCc and write it to ConsumeCouponRequest.activityId, avoiding another downstream activity decision."
+    },
+    {
+      "message_id": "message_012",
+      "sequence": 12,
+      "role": "user",
+      "stage": "clarification",
+      "content": "Do not put scene, urgeClaimType, urgeUseType, returnAllSceneAdditionCoupons, directSendType, or onlyUrgeUseAvailable in extendParams. Base direct grants use compensateType=direct; follow-up/additional direct grants use compensateSubType=directExtra; all direct grants use both."
+    },
+    {
+      "message_id": "message_013",
+      "sequence": 13,
+      "role": "user",
+      "stage": "clarification",
+      "content": "Claim type, use type, and onlyUrgeUseAvailable are postfilter controls; add the filtering logic."
+    },
+    {
+      "message_id": "message_014",
+      "sequence": 14,
+      "role": "user",
+      "stage": "clarification",
+      "content": "Place the postfilter in the handler; it can be shared through the abstract base."
+    },
+    {
+      "message_id": "message_015",
+      "sequence": 15,
+      "role": "user",
+      "stage": "clarification",
+      "content": "directSendType base/all sets compensateType=direct; addOrExtra/all sets compensateSubType=directExtra. Claim, grant, and use scopes have base, addOrExtra, all, and none values. none equals an unselected control. A strategy queries multiple sources; an early return must not ignore the other source results."
+    },
+    {
+      "message_id": "message_016",
+      "sequence": 16,
+      "role": "user",
+      "stage": "clarification",
+      "content": "When new-source data exists, discard the migrated legacy-source data."
+    },
+    {
+      "message_id": "message_017",
+      "sequence": 17,
+      "role": "user",
+      "stage": "clarification",
+      "content": "Will that early return also discard data from other sources?"
+    },
+    {
+      "message_id": "message_018",
+      "sequence": 18,
+      "role": "assistant",
+      "stage": "discussion",
+      "content": "renderModuleVO from queryRenderNew is independent of this migration. Only migration targets should be replaced; renderModuleVO must be retained."
+    }
+  ]
+}

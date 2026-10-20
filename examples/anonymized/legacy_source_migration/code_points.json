@@ -1,0 +1,890 @@
+{
+  "example_kind": "anonymized_real_task",
+  "title": "Legacy benefit-source migration",
+  "representation": "English translations of a real task; source classification, routing, priority, criterion boundaries, alternatives, and weights preserved; original repository paths omitted",
+  "code_points": [
+    {
+      "point_id": "CP-01",
+      "description": "Add the independent queryNormalCc source-enable flag; do not reuse legacy source flags.",
+      "source": "explicit",
+      "match_strategy": "symbol_exists",
+      "target_file": "",
+      "weight": 1.7,
+      "symbol_name": "queryNormalCc",
+      "symbol_type": "field",
+      "binary_criteria": [],
+      "semantic_criteria": [
+        "Decision configuration can independently enable the new source without relying on legacy-source switches."
+      ],
+      "required_identifiers": [
+        "queryNormalCc"
+      ],
+      "is_test": false,
+      "is_implicit": false,
+      "priority": "critical",
+      "provenance": {
+        "display_title": "Independent enable flag",
+        "requirement_refs": [
+          "R1"
+        ],
+        "source_point_id": "code_001",
+        "category": "data_model",
+        "change_nature": "strict",
+        "retrieval_identifiers": [
+          "queryNormalCc"
+        ],
+        "location_redacted": true,
+        "identifier_redacted": false,
+        "hard_target_file": false
+      },
+      "criteria": [
+        {
+          "criterion_id": "CP-01/criterion_001",
+          "text": "Decision configuration can independently enable the new source without relying on legacy-source switches.",
+          "severity": "hard",
+          "negative": false
+        }
+      ],
+      "allowed_alternatives": [
+        "queryNormalCc or query_normal_cc"
+      ]
+    },
+    {
+      "point_id": "CP-02",
+      "description": "Use a separate queryNormalCcParams carrier with urgeClaimType, directSendType, urgeUseType, and onlyUrgeUseAvailable.",
+      "source": "derived",
+      "match_strategy": "scenario_judge",
+      "target_file": "",
+      "weight": 0.85,
+      "symbol_name": "",
+      "symbol_type": "config",
+      "binary_criteria": [],
+      "semantic_criteria": [
+        "Claim, direct-grant, use, and filtering parameters reach the execution path through the new configuration object.",
+        "The new parameter carrier is independent of the legacy parameter carrier."
+      ],
+      "required_identifiers": [],
+      "is_test": false,
+      "is_implicit": false,
+      "priority": "high",
+      "provenance": {
+        "display_title": "Independent parameter carrier",
+        "requirement_refs": [
+          "R1"
+        ],
+        "source_point_id": "code_002",
+        "category": "config_change",
+        "change_nature": "flexible",
+        "retrieval_identifiers": [],
+        "location_redacted": true,
+        "identifier_redacted": true,
+        "hard_target_file": false
+      },
+      "criteria": [
+        {
+          "criterion_id": "CP-02/criterion_001",
+          "text": "Claim, direct-grant, use, and filtering parameters reach the execution path through the new configuration object.",
+          "severity": "hard",
+          "negative": false
+        },
+        {
+          "criterion_id": "CP-02/criterion_002",
+          "text": "The new parameter carrier is independent of the legacy parameter carrier.",
+          "severity": "hard",
+          "negative": false
+        }
+      ],
+      "allowed_alternatives": [
+        "normalCcParams or queryNormalCcParams"
+      ]
+    },
+    {
+      "point_id": "CP-03",
+      "description": "Wire queryNormalCc into the real renderXfqDeliveryData decision entry; an uncalled helper is insufficient.",
+      "source": "explicit",
+      "match_strategy": "symbol_exists",
+      "target_file": "",
+      "weight": 1.7,
+      "symbol_name": "renderXfqDeliveryData",
+      "symbol_type": "method",
+      "binary_criteria": [],
+      "semantic_criteria": [
+        "When decision configuration selects the new source, the main flow enters its query path.",
+        "The new source is connected to the delivery execution path rather than an isolated helper."
+      ],
+      "required_identifiers": [],
+      "is_test": false,
+      "is_implicit": false,
+      "priority": "critical",
+      "provenance": {
+        "display_title": "Reachable query branch",
+        "requirement_refs": [
+          "R2"
+        ],
+        "source_point_id": "code_003",
+        "category": "logic_change",
+        "change_nature": "strict",
+        "retrieval_identifiers": [
+          "renderXfqDeliveryData"
+        ],
+        "location_redacted": true,
+        "identifier_redacted": false,
+        "hard_target_file": false
+      },
+      "criteria": [
+        {
+          "criterion_id": "CP-03/criterion_001",
+          "text": "When decision configuration selects the new source, the main flow enters its query path.",
+          "severity": "hard",
+          "negative": false
+        },
+        {
+          "criterion_id": "CP-03/criterion_002",
+          "text": "The new source is connected to the delivery execution path rather than an isolated helper.",
+          "severity": "hard",
+          "negative": false
+        }
+      ],
+      "allowed_alternatives": [
+        "renderXfqDeliveryData or an equivalent connection to the existing delivery main flow"
+      ]
+    },
+    {
+      "point_id": "CP-04",
+      "description": "Delegate queryNormalCc to renderNew and return that service result rather than relabeling a legacy response.",
+      "source": "explicit",
+      "match_strategy": "scenario_judge",
+      "target_file": "",
+      "weight": 1.5,
+      "symbol_name": "queryNormalCc",
+      "symbol_type": "method",
+      "binary_criteria": [],
+      "semantic_criteria": [
+        "The new source returns rendering/issuance output rather than reusing a legacy query result.",
+        "The new result is available for subsequent handler conversion."
+      ],
+      "required_identifiers": [],
+      "is_test": false,
+      "is_implicit": false,
+      "priority": "critical",
+      "provenance": {
+        "display_title": "Downstream delegation",
+        "requirement_refs": [
+          "R2"
+        ],
+        "source_point_id": "code_004",
+        "category": "logic_change",
+        "change_nature": "flexible",
+        "retrieval_identifiers": [
+          "queryNormalCc"
+        ],
+        "location_redacted": true,
+        "identifier_redacted": false,
+        "hard_target_file": false
+      },
+      "criteria": [
+        {
+          "criterion_id": "CP-04/criterion_001",
+          "text": "The new source returns rendering/issuance output rather than reusing a legacy query result.",
+          "severity": "hard",
+          "negative": false
+        },
+        {
+          "criterion_id": "CP-04/criterion_002",
+          "text": "The new result is available for subsequent handler conversion.",
+          "severity": "hard",
+          "negative": false
+        }
+      ],
+      "allowed_alternatives": [
+        "A bridge or delegated call preserving the rendering/issuance behavior"
+      ]
+    },
+    {
+      "point_id": "CP-05",
+      "description": "Set ConsumeCouponRequest.bizType to normal_cc independently of upstream configuration.",
+      "source": "explicit",
+      "match_strategy": "symbol_exists",
+      "target_file": "",
+      "weight": 1.7,
+      "symbol_name": "normal_cc",
+      "symbol_type": "config",
+      "binary_criteria": [],
+      "semantic_criteria": [
+        "The business type does not come from actionDecideConfig.getBizType().",
+        "The new request uses the PRD-required business type normal_cc."
+      ],
+      "required_identifiers": [
+        "normal_cc"
+      ],
+      "is_test": false,
+      "is_implicit": false,
+      "priority": "critical",
+      "provenance": {
+        "display_title": "Fixed business type",
+        "requirement_refs": [
+          "R2"
+        ],
+        "source_point_id": "code_005",
+        "category": "config_change",
+        "change_nature": "strict",
+        "retrieval_identifiers": [
+          "normal_cc"
+        ],
+        "location_redacted": true,
+        "identifier_redacted": false,
+        "hard_target_file": false
+      },
+      "criteria": [
+        {
+          "criterion_id": "CP-05/criterion_001",
+          "text": "The business type does not come from actionDecideConfig.getBizType().",
+          "severity": "hard",
+          "negative": false
+        },
+        {
+          "criterion_id": "CP-05/criterion_002",
+          "text": "The new request uses the PRD-required business type normal_cc.",
+          "severity": "hard",
+          "negative": false
+        }
+      ],
+      "allowed_alternatives": [
+        "normal_cc or a named constant such as NORMAL_CC resolving to normal_cc"
+      ]
+    },
+    {
+      "point_id": "CP-06",
+      "description": "Forward optional activityId to ConsumeCouponRequest.activityId; its absence must not block the request.",
+      "source": "explicit",
+      "match_strategy": "scenario_judge",
+      "target_file": "",
+      "weight": 1.275,
+      "symbol_name": "",
+      "symbol_type": "method",
+      "binary_criteria": [],
+      "semantic_criteria": [
+        "The optional activity identifier reaches the request object without another downstream activity decision.",
+        "Omitting activityId does not block the main execution path."
+      ],
+      "required_identifiers": [
+        "activityId"
+      ],
+      "is_test": false,
+      "is_implicit": false,
+      "priority": "high",
+      "provenance": {
+        "display_title": "Optional campaign forwarding",
+        "requirement_refs": [
+          "R2"
+        ],
+        "source_point_id": "code_006",
+        "category": "data_model",
+        "change_nature": "flexible",
+        "retrieval_identifiers": [
+          "activityId"
+        ],
+        "location_redacted": true,
+        "identifier_redacted": true,
+        "hard_target_file": false
+      },
+      "criteria": [
+        {
+          "criterion_id": "CP-06/criterion_001",
+          "text": "The optional activity identifier reaches the request object without another downstream activity decision.",
+          "severity": "hard",
+          "negative": false
+        },
+        {
+          "criterion_id": "CP-06/criterion_002",
+          "text": "Omitting activityId does not block the main execution path.",
+          "severity": "hard",
+          "negative": false
+        }
+      ],
+      "allowed_alternatives": [
+        "activityId or an equivalent activity-ID parameter binding"
+      ]
+    },
+    {
+      "point_id": "CP-07",
+      "description": "For directSendType base/all, add compensateType=direct; for addOrExtra/all, add compensateSubType=directExtra; all sets both and none sets neither. Do not forward scene, urgeClaimType, urgeUseType, returnAllSceneAdditionCoupons, directSendType, or onlyUrgeUseAvailable through extendParams.",
+      "source": "explicit",
+      "match_strategy": "scenario_judge",
+      "target_file": "",
+      "weight": 1.275,
+      "symbol_name": "extendParams",
+      "symbol_type": "config",
+      "binary_criteria": [],
+      "semantic_criteria": [
+        "Base direct grants produce compensateType=direct.",
+        "Follow-up/additional direct grants produce compensateSubType=directExtra.",
+        "The all direct-grant setting produces both compensation parameters.",
+        "An unselected direct-grant setting does not introduce grant compensation parameters."
+      ],
+      "required_identifiers": [],
+      "is_test": false,
+      "is_implicit": false,
+      "priority": "critical",
+      "provenance": {
+        "display_title": "Grant extension contract",
+        "requirement_refs": [
+          "R3"
+        ],
+        "source_point_id": "code_007",
+        "category": "config_change",
+        "change_nature": "flexible",
+        "retrieval_identifiers": [
+          "extendParams"
+        ],
+        "location_redacted": true,
+        "identifier_redacted": false,
+        "hard_target_file": false
+      },
+      "criteria": [
+        {
+          "criterion_id": "CP-07/criterion_001",
+          "text": "Base direct grants produce compensateType=direct.",
+          "severity": "hard",
+          "negative": false
+        },
+        {
+          "criterion_id": "CP-07/criterion_002",
+          "text": "Follow-up/additional direct grants produce compensateSubType=directExtra.",
+          "severity": "hard",
+          "negative": false
+        },
+        {
+          "criterion_id": "CP-07/criterion_003",
+          "text": "The all direct-grant setting produces both compensation parameters.",
+          "severity": "hard",
+          "negative": false
+        },
+        {
+          "criterion_id": "CP-07/criterion_004",
+          "text": "An unselected direct-grant setting does not introduce grant compensation parameters.",
+          "severity": "hard",
+          "negative": false
+        }
+      ],
+      "allowed_alternatives": [
+        "directExtra or an equivalent follow-up/additional direct-grant representation"
+      ]
+    },
+    {
+      "point_id": "CP-08",
+      "description": "Select either the unified query or the migrated legacy queries, while preserving queries for unrelated sources.",
+      "source": "derived",
+      "match_strategy": "scenario_judge",
+      "target_file": "",
+      "weight": 1,
+      "symbol_name": "queryNormalCc",
+      "symbol_type": "method",
+      "binary_criteria": [],
+      "semantic_criteria": [
+        "New-source and migrated legacy-source queries are mutually exclusive.",
+        "Unrelated source capabilities remain active rather than being bypassed by the new branch."
+      ],
+      "required_identifiers": [],
+      "is_test": false,
+      "is_implicit": false,
+      "priority": "high",
+      "provenance": {
+        "display_title": "Query exclusivity and coexistence",
+        "requirement_refs": [
+          "R4"
+        ],
+        "source_point_id": "code_008",
+        "category": "logic_change",
+        "change_nature": "flexible",
+        "retrieval_identifiers": [
+          "queryNormalCc"
+        ],
+        "location_redacted": true,
+        "identifier_redacted": false,
+        "hard_target_file": false
+      },
+      "criteria": [
+        {
+          "criterion_id": "CP-08/criterion_001",
+          "text": "New-source and migrated legacy-source queries are mutually exclusive.",
+          "severity": "hard",
+          "negative": false
+        },
+        {
+          "criterion_id": "CP-08/criterion_002",
+          "text": "Unrelated source capabilities remain active rather than being bypassed by the new branch.",
+          "severity": "hard",
+          "negative": false
+        }
+      ],
+      "allowed_alternatives": [
+        "Mutually exclusive scheduling of the migrated source paths"
+      ]
+    },
+    {
+      "point_id": "CP-09",
+      "description": "Implement common new-source filtering at the shared adapter layer rather than duplicating placement-specific filters.",
+      "source": "explicit",
+      "match_strategy": "symbol_exists",
+      "target_file": "",
+      "weight": 1.7,
+      "symbol_name": "",
+      "symbol_type": "class",
+      "binary_criteria": [],
+      "semantic_criteria": [
+        "Shared postfilter logic resides in the common handler layer rather than being duplicated for individual placements."
+      ],
+      "required_identifiers": [],
+      "is_test": false,
+      "is_implicit": false,
+      "priority": "high",
+      "provenance": {
+        "display_title": "Shared postfilter",
+        "requirement_refs": [
+          "R5"
+        ],
+        "source_point_id": "code_009",
+        "category": "new_class",
+        "change_nature": "strict",
+        "retrieval_identifiers": [],
+        "location_redacted": true,
+        "identifier_redacted": true,
+        "hard_target_file": false
+      },
+      "criteria": [
+        {
+          "criterion_id": "CP-09/criterion_001",
+          "text": "Shared postfilter logic resides in the common handler layer rather than being duplicated for individual placements.",
+          "severity": "hard",
+          "negative": false
+        }
+      ],
+      "allowed_alternatives": [
+        "Shared filtering extracted into the common handler base"
+      ]
+    },
+    {
+      "point_id": "CP-10",
+      "description": "Apply claim scope, use scope, and usable-only filtering during conversion. Unselected conditions pass through; usable-only removes unavailable use candidates.",
+      "source": "explicit",
+      "match_strategy": "scenario_judge",
+      "target_file": "",
+      "weight": 1.275,
+      "symbol_name": "",
+      "symbol_type": "method",
+      "binary_criteria": [],
+      "semantic_criteria": [
+        "Filtering runs during conversion from raw new-source results to the final benefit model.",
+        "An unselected filter condition does not remove benefits.",
+        "When onlyUrgeUseAvailable is enabled, unavailable use candidates are excluded."
+      ],
+      "required_identifiers": [],
+      "is_test": false,
+      "is_implicit": false,
+      "priority": "high",
+      "provenance": {
+        "display_title": "Filtering on the live conversion path",
+        "requirement_refs": [
+          "R5"
+        ],
+        "source_point_id": "code_010",
+        "category": "logic_change",
+        "change_nature": "flexible",
+        "retrieval_identifiers": [],
+        "location_redacted": true,
+        "identifier_redacted": true,
+        "hard_target_file": false
+      },
+      "criteria": [
+        {
+          "criterion_id": "CP-10/criterion_001",
+          "text": "Filtering runs during conversion from raw new-source results to the final benefit model.",
+          "severity": "hard",
+          "negative": false
+        },
+        {
+          "criterion_id": "CP-10/criterion_002",
+          "text": "An unselected filter condition does not remove benefits.",
+          "severity": "hard",
+          "negative": false
+        },
+        {
+          "criterion_id": "CP-10/criterion_003",
+          "text": "When onlyUrgeUseAvailable is enabled, unavailable use candidates are excluded.",
+          "severity": "hard",
+          "negative": false
+        }
+      ],
+      "allowed_alternatives": [
+        "onlyUrgeUseAvailable or an equivalent usable-only control"
+      ]
+    },
+    {
+      "point_id": "CP-11",
+      "description": "Support base, addOrExtra, all, and none. all includes both benefit categories; none behaves as an unselected control.",
+      "source": "explicit",
+      "match_strategy": "symbol_exists",
+      "target_file": "",
+      "weight": 1.7,
+      "symbol_name": "",
+      "symbol_type": "constant",
+      "binary_criteria": [],
+      "semantic_criteria": [
+        "The none setting behaves like an unselected control and introduces no additional filtering.",
+        "The all setting includes both base and follow-up/additional benefits."
+      ],
+      "required_identifiers": [],
+      "is_test": false,
+      "is_implicit": false,
+      "priority": "high",
+      "provenance": {
+        "display_title": "Scope semantics",
+        "requirement_refs": [
+          "R3"
+        ],
+        "source_point_id": "code_011",
+        "category": "config_change",
+        "change_nature": "constrained",
+        "retrieval_identifiers": [],
+        "location_redacted": true,
+        "identifier_redacted": true,
+        "hard_target_file": false
+      },
+      "criteria": [
+        {
+          "criterion_id": "CP-11/criterion_001",
+          "text": "The none setting behaves like an unselected control and introduces no additional filtering.",
+          "severity": "hard",
+          "negative": false
+        },
+        {
+          "criterion_id": "CP-11/criterion_002",
+          "text": "The all setting includes both base and follow-up/additional benefits.",
+          "severity": "hard",
+          "negative": false
+        }
+      ],
+      "allowed_alternatives": [
+        "DST_ADD_OR_EXTRA or addOrExtra",
+        "DST_NONE or none"
+      ]
+    },
+    {
+      "point_id": "CP-12",
+      "description": "Store renderNew output in queryNormalCcResult; do not reuse renderModuleVO, which belongs to another source.",
+      "source": "explicit",
+      "match_strategy": "symbol_exists",
+      "target_file": "",
+      "weight": 1.7,
+      "symbol_name": "queryNormalCcResult",
+      "symbol_type": "field",
+      "binary_criteria": [],
+      "semantic_criteria": [
+        "The new result has an independent context field rather than being mixed into an existing field."
+      ],
+      "required_identifiers": [
+        "queryNormalCcResult"
+      ],
+      "is_test": false,
+      "is_implicit": false,
+      "priority": "critical",
+      "provenance": {
+        "display_title": "Isolated result context",
+        "requirement_refs": [
+          "R4"
+        ],
+        "source_point_id": "code_012",
+        "category": "data_model",
+        "change_nature": "strict",
+        "retrieval_identifiers": [
+          "queryNormalCcResult"
+        ],
+        "location_redacted": true,
+        "identifier_redacted": false,
+        "hard_target_file": false
+      },
+      "criteria": [
+        {
+          "criterion_id": "CP-12/criterion_001",
+          "text": "The new result has an independent context field rather than being mixed into an existing field.",
+          "severity": "hard",
+          "negative": false
+        }
+      ],
+      "allowed_alternatives": [
+        "queryNormalCcResult or normalCcResult"
+      ]
+    },
+    {
+      "point_id": "CP-13",
+      "description": "The default adapter routes unified output to handleForQueryNormalCc in a separate method from legacy conversion.",
+      "source": "explicit",
+      "match_strategy": "symbol_exists",
+      "target_file": "",
+      "weight": 2,
+      "symbol_name": "handleForQueryNormalCc",
+      "symbol_type": "method",
+      "binary_criteria": [],
+      "semantic_criteria": [
+        "When a new-source result is present, the default handler enters a separate new conversion method rather than reusing the migrated legacy conversion."
+      ],
+      "required_identifiers": [
+        "handleForQueryNormalCc"
+      ],
+      "is_test": false,
+      "is_implicit": false,
+      "priority": "critical",
+      "provenance": {
+        "display_title": "Separate default conversion",
+        "requirement_refs": [
+          "R6"
+        ],
+        "source_point_id": "code_013",
+        "category": "logic_change",
+        "change_nature": "strict",
+        "retrieval_identifiers": [
+          "handleForQueryNormalCc"
+        ],
+        "location_redacted": true,
+        "identifier_redacted": false,
+        "hard_target_file": false
+      },
+      "criteria": [
+        {
+          "criterion_id": "CP-13/criterion_001",
+          "text": "When a new-source result is present, the default handler enters a separate new conversion method rather than reusing the migrated legacy conversion.",
+          "severity": "hard",
+          "negative": false
+        }
+      ],
+      "allowed_alternatives": [
+        "handleForQueryNormalCc or a separate new-source conversion method"
+      ]
+    },
+    {
+      "point_id": "CP-14",
+      "description": "When unified data is present, suppress only migrated legacy additions; preserve unrelated additions without a global early return.",
+      "source": "explicit",
+      "match_strategy": "scenario_judge",
+      "target_file": "",
+      "weight": 1.275,
+      "symbol_name": "",
+      "symbol_type": "method",
+      "binary_criteria": [],
+      "semantic_criteria": [
+        "New-source results take priority over migrated legacy results.",
+        "Results from independent sources can still be appended to the final response.",
+        "A global early return does not discard other source results."
+      ],
+      "required_identifiers": [],
+      "is_test": false,
+      "is_implicit": false,
+      "priority": "critical",
+      "provenance": {
+        "display_title": "Selective legacy suppression",
+        "requirement_refs": [
+          "R6"
+        ],
+        "source_point_id": "code_014",
+        "category": "logic_change",
+        "change_nature": "flexible",
+        "retrieval_identifiers": [],
+        "location_redacted": true,
+        "identifier_redacted": true,
+        "hard_target_file": false
+      },
+      "criteria": [
+        {
+          "criterion_id": "CP-14/criterion_001",
+          "text": "New-source results take priority over migrated legacy results.",
+          "severity": "hard",
+          "negative": false
+        },
+        {
+          "criterion_id": "CP-14/criterion_002",
+          "text": "Results from independent sources can still be appended to the final response.",
+          "severity": "hard",
+          "negative": false
+        },
+        {
+          "criterion_id": "CP-14/criterion_003",
+          "text": "A global early return does not discard other source results.",
+          "severity": "hard",
+          "negative": false
+        }
+      ],
+      "allowed_alternatives": [
+        "Discard or replace the migrated legacy result while retaining independent sources"
+      ]
+    },
+    {
+      "point_id": "CP-15",
+      "description": "Provide separate unified conversion in the landing adapter, preserve state mapping and filtering, and retain the legacy route.",
+      "source": "derived",
+      "match_strategy": "scenario_judge",
+      "target_file": "",
+      "weight": 1,
+      "symbol_name": "handleForQueryNormalCc",
+      "symbol_type": "method",
+      "binary_criteria": [],
+      "semantic_criteria": [
+        "The landing handler has a separate new-source conversion path.",
+        "New-source results undergo filtering and compatible state mapping before landing-page output.",
+        "The legacy compatibility path remains separate."
+      ],
+      "required_identifiers": [],
+      "is_test": false,
+      "is_implicit": false,
+      "priority": "critical",
+      "provenance": {
+        "display_title": "Landing compatibility",
+        "requirement_refs": [
+          "R7"
+        ],
+        "source_point_id": "code_015",
+        "category": "logic_change",
+        "change_nature": "flexible",
+        "retrieval_identifiers": [
+          "handleForQueryNormalCc"
+        ],
+        "location_redacted": true,
+        "identifier_redacted": false,
+        "hard_target_file": false
+      },
+      "criteria": [
+        {
+          "criterion_id": "CP-15/criterion_001",
+          "text": "The landing handler has a separate new-source conversion path.",
+          "severity": "hard",
+          "negative": false
+        },
+        {
+          "criterion_id": "CP-15/criterion_002",
+          "text": "New-source results undergo filtering and compatible state mapping before landing-page output.",
+          "severity": "hard",
+          "negative": false
+        },
+        {
+          "criterion_id": "CP-15/criterion_003",
+          "text": "The legacy compatibility path remains separate.",
+          "severity": "hard",
+          "negative": false
+        }
+      ],
+      "allowed_alternatives": [
+        "Landing/consume-page handler with equivalent placement behavior"
+      ]
+    },
+    {
+      "point_id": "CP-16",
+      "description": "Preserve unrelated additions, then select the unified or legacy first-hop conversion path; avoid an early return that discards other sources.",
+      "source": "derived",
+      "match_strategy": "scenario_judge",
+      "target_file": "",
+      "weight": 1,
+      "symbol_name": "handleForQueryNormalCc",
+      "symbol_type": "method",
+      "binary_criteria": [],
+      "semantic_criteria": [
+        "The discovery first-hop handler preserves unrelated additions before selecting the new or legacy path.",
+        "New-source and legacy conversions reside in separate methods."
+      ],
+      "required_identifiers": [],
+      "is_test": false,
+      "is_implicit": false,
+      "priority": "high",
+      "provenance": {
+        "display_title": "Discovery first-hop compatibility",
+        "requirement_refs": [
+          "R8"
+        ],
+        "source_point_id": "code_016",
+        "category": "logic_change",
+        "change_nature": "flexible",
+        "retrieval_identifiers": [
+          "handleForQueryNormalCc"
+        ],
+        "location_redacted": true,
+        "identifier_redacted": false,
+        "hard_target_file": false
+      },
+      "criteria": [
+        {
+          "criterion_id": "CP-16/criterion_001",
+          "text": "The discovery first-hop handler preserves unrelated additions before selecting the new or legacy path.",
+          "severity": "hard",
+          "negative": false
+        },
+        {
+          "criterion_id": "CP-16/criterion_002",
+          "text": "New-source and legacy conversions reside in separate methods.",
+          "severity": "hard",
+          "negative": false
+        }
+      ],
+      "allowed_alternatives": [
+        "Discovery first-hop handler with equivalent placement behavior"
+      ]
+    },
+    {
+      "point_id": "CP-17",
+      "description": "Keep separate unified and legacy paths while preserving availability checks, benefit-code filtering, deduplication by benefit code, and sorting.",
+      "source": "derived",
+      "match_strategy": "scenario_judge",
+      "target_file": "",
+      "weight": 1,
+      "symbol_name": "handleForQueryNormalCc",
+      "symbol_type": "method",
+      "binary_criteria": [],
+      "semantic_criteria": [
+        "New-source results map to the benefit-category collections needed by discovery second-hop output.",
+        "Availability filtering, benefit-code filtering, and deduplication by benefit code remain active on the new path.",
+        "Legacy conversion remains in a separate method."
+      ],
+      "required_identifiers": [],
+      "is_test": false,
+      "is_implicit": false,
+      "priority": "high",
+      "provenance": {
+        "display_title": "Discovery second-hop compatibility",
+        "requirement_refs": [
+          "R9"
+        ],
+        "source_point_id": "code_017",
+        "category": "logic_change",
+        "change_nature": "flexible",
+        "retrieval_identifiers": [
+          "handleForQueryNormalCc"
+        ],
+        "location_redacted": true,
+        "identifier_redacted": false,
+        "hard_target_file": false
+      },
+      "criteria": [
+        {
+          "criterion_id": "CP-17/criterion_001",
+          "text": "New-source results map to the benefit-category collections needed by discovery second-hop output.",
+          "severity": "hard",
+          "negative": false
+        },
+        {
+          "criterion_id": "CP-17/criterion_002",
+          "text": "Availability filtering, benefit-code filtering, and deduplication by benefit code remain active on the new path.",
+          "severity": "hard",
+          "negative": false
+        },
+        {
+          "criterion_id": "CP-17/criterion_003",
+          "text": "Legacy conversion remains in a separate method.",
+          "severity": "hard",
+          "negative": false
+        }
+      ],
+      "allowed_alternatives": [
+        "deduplicateByBenefitCode or equivalent benefit-code deduplication"
+      ]
+    }
+  ],
+  "schema": "pace.models.CodePoint"
+}

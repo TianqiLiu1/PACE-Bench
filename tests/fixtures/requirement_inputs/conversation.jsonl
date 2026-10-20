@@ -1,0 +1,4 @@
+{"message_id": "user_001", "role": "user", "sequence": 1, "stage": "initial_request", "supersedes": [], "delta_summary": ["Show active tasks"], "content": "Add a task board that shows active tasks in stable order."}
+{"message_id": "agent_001", "role": "assistant", "sequence": 2, "stage": "discussion", "content": "I will inspect the existing task model."}
+{"message_id": "user_002", "role": "user", "sequence": 3, "stage": "clarification", "supersedes": [], "delta_summary": ["Add completed-task filter"], "content": "Add a filter that hides completed tasks by default."}
+{"message_id": "user_003", "role": "user", "sequence": 4, "stage": "review_revision", "supersedes": ["user_002"], "delta_summary": ["Keep completed tasks visible when selected"], "content": "Clarification: a user may choose to show completed tasks; default remains active only."}

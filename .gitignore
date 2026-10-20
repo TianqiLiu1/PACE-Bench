@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+build/
+dist/
+.DS_Store
+output/**
+!output/.gitkeep
+
+# Private inputs must never enter this artifact.
+real_cases/
+repositories/
+trajectories_private/
+*.env
+*.key
+*.pem
+
+# Local workflow configuration and evaluation inputs.
+settings.local.toml
+private/

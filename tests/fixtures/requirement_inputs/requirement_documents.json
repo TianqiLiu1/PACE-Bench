@@ -1,0 +1,11 @@
+{
+  "documents": [
+    {
+      "document_id": "doc_001",
+      "name": "task-board-requirement.md",
+      "matched": true,
+      "confidence": 0.95,
+      "content": "# Task board\nDisplay active tasks in stable order. The board may expose a filter that shows completed tasks when selected."
+    }
+  ]
+}

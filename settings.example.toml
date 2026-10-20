@@ -1,0 +1,25 @@
+# Copy to a private file outside this checkout, then edit the marked settings.
+[api]
+endpoint = ""                  # USER: complete Responses or Chat completion endpoint
+style = "responses"            # USER: responses or chat; match your service
+key_env = "PACE_MODEL_API_KEY"  # USER: name of an environment variable, never its value
+timeout_seconds = 300
+
+[models]
+construction = ""              # USER: your requirement / construction model
+judge = "claude-opus-4-8"       # USER: service alias for the manuscript's judge, or your chosen judge
+
+[generation]
+max_output_tokens = 8192        # Judge budget
+construction_max_output_tokens = 32768  # PRD / synthesis / audit budget
+# USER: leave these unset for provider defaults, or explicitly record your own settings.
+# temperature = 0.0
+# reasoning_effort = "high"
+
+[execution]
+workers = 4                    # USER: maximum concurrent point requests
+
+# Criterion IDs/text, accepted alternatives, point weights, and base identity belong
+# to each frozen task contract. They are not model-service settings.
+# Fixed aggregation: Covered=1, Partial=0.5, Missing=0; equal case weighting.
+# Complete delivery: score >=95 and zero Missing; unresolved evidence blocks a score.

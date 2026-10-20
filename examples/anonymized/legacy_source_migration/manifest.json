@@ -1,0 +1,20 @@
+{
+  "case_id": "benefit_source_migration",
+  "title": "Legacy benefit-source migration",
+  "sources": {
+    "conversation": "inputs/conversation.json",
+    "requirement_documents": "inputs/requirement_documents.json"
+  },
+  "approved_prd": "prd.md",
+  "approved_contracts": "code_points.json",
+  "provenance": {
+    "source_path": "document_plus_user_clarifications",
+    "initial_document": "Matched migration mapping supplied with the initial request",
+    "conversation": "Selected translated requirement-bearing excerpts supporting the published PRD; not a complete transcript",
+    "implementation_context": "Rewritten Java-like reading aid and portable Python workflow fixture; neither is original repository code",
+    "agent_inputs": [
+      "final_prd",
+      "base_repository"
+    ]
+  }
+}

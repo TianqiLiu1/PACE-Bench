@@ -1,0 +1,22 @@
+[
+  {
+    "point_id": "package_001",
+    "description": "Add importable Python package reports",
+    "source": "explicit",
+    "match_strategy": "symbol_exists",
+    "target_file": "src/reports/__init__.py",
+    "symbol_name": "reports",
+    "weight": 2.0,
+    "criteria": [
+      {
+        "criterion_id": "package_001/structure",
+        "text": "Add importable Python package reports",
+        "severity": "hard"
+      }
+    ],
+    "provenance": {
+      "pure_structure": true,
+      "hard_target_file": true
+    }
+  }
+]

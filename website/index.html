@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=0.5, maximum-scale=5, user-scalable=yes">
+  <meta name="description" content="PACE-Bench evaluates PRD-driven incremental development in enterprise brownfield repositories, using auditable acceptance criteria, code evidence, and execution traces.">
+  <meta name="theme-color" content="#10233b">
+  <title>PACE-Bench — Enterprise PRDs, incremental development, complete delivery</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="wordmark" href="#top" aria-label="PACE-Bench home"><span class="wordmark-icon">P<span>·</span></span><span>PACE<span class="wordmark-light">Bench</span></span></a>
+      <nav aria-label="Primary navigation">
+        <a href="#why">Benchmark</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#diagnosis">Beyond scores</a>
+        <a href="#findings">Findings</a>
+        <a href="#case">Example</a>
+        <a href="#cite">Cite</a>
+      </nav>
+      <a class="nav-code" href="https://github.com/TianqiLiu1/PACE-Bench" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse"></span> Enterprise software development</p>
+          <h1>Can coding agents deliver <em>enterprise PRDs?</em></h1>
+          <p class="hero-lead">PACE-Bench makes <strong>complete delivery</strong> measurable: from the final user request, to code evidence, to a diagnosis of what remains unmet.</p>
+          <p class="hero-definition">PACE = PRD-Anchored Coding-agent Evaluation · PRD = Product Requirement Document</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#method">Explore the method <span aria-hidden="true">↘</span></a>
+            <a class="button button-ghost" href="#results">View results</a>
+            <a class="button button-ghost" href="https://arxiv.org/abs/2610.26394" target="_blank" rel="noopener noreferrer">Read the paper <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="hero-meta">When Coding Agents Outpace Review: Evaluating PRD-Driven Development in Mature Enterprise Repositories</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Benchmark at a glance">
+      <div class="metrics-inner">
+        <div><strong>43</strong><span>enterprise tasks</span></div>
+        <div><strong>750</strong><span>audited Code Points</span></div>
+        <div><strong>11</strong><span>model–scaffold settings</span></div>
+        <div><strong>95.2%</strong><span>expert-consensus agreement</span></div>
+      </div>
+    </section>
+
+    <section class="contribution-band" aria-labelledby="contrib-heading">
+      <div class="contribution-inner">
+        <h2 id="contrib-heading">What PACE contributes</h2>
+        <div class="contribution-grid">
+          <div><span>01 / Benchmark</span><strong>Complete enterprise PRDs</strong><p>Incremental tasks in existing repositories, with expert-audited acceptance points.</p></div>
+          <div><span>02 / Evaluation</span><strong>Cited, contract-grounded verdicts</strong><p>Structural checks, localized code evidence, and constrained semantic judgment.</p></div>
+          <div><span>03 / Diagnosis</span><strong>More than a score</strong><p>Unmet requirements linked to execution signals and implementation quality.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-why" id="why">
+      <div class="section-head">
+        <p class="section-kicker">01 / Benchmark</p>
+        <h2>Real requirements. Existing systems.</h2>
+        <p>Each task asks an agent to extend an established system and fulfill a final Product Requirement Document (PRD).</p>
+      </div>
+      <div class="context-grid">
+        <article><span class="card-label">Existing repository</span><h3>Changes cross boundaries.</h3><p>Reference changes span a median of <strong>1,465 lines and 15 files</strong>.</p></article>
+        <article><span class="card-label">Evolving PRD</span><h3>The final request matters.</h3><p>Documents and user clarifications define the final scope.</p></article>
+        <article><span class="card-label">Complete acceptance</span><h3>Every obligation needs evidence.</h3><p>Every required behavior needs concrete implementation evidence.</p></article>
+      </div>
+    </section>
+
+
+
+    <section class="section section-method" id="method">
+      <div class="section-head narrow">
+        <p class="section-kicker">02 / Method</p>
+        <h2>From a final request to a cited verdict.</h2>
+        <p>A Code Point is an atomic acceptance requirement, frozen before candidate evaluation.</p>
+      </div>
+      <div class="main-figure-wrap">
+        <p class="figure-prelude">The complete PACE-Bench pipeline</p>
+<figure class="paper-figure overview-figure">
+        <a href="assets/method_overview.png" target="_blank" rel="noopener noreferrer" aria-label="Open the complete PACE-Bench framework figure"><img src="assets/method_overview.png" alt="PACE-Bench pipeline: intent-preserving PRD reconstruction, bidirectional Code Point synthesis, contract validation, and symptom-signal attribution"></a>
+        <figcaption>The complete PACE-Bench framework. <a href="#case">Follow one task through all four stages ↓</a></figcaption>
+      </figure>
+      </div>
+      <div class="origin-band">
+        <div>
+          <span class="band-label">Grounded in production</span>
+          <p>Built from Alibaba Taobao &amp; Tmall Group’s coding-agent platform, with separate expert reviews of requirements and verdicts.</p>
+        </div>
+        <figure class="origin-profile"><a href="assets/case_profile.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size benchmark task profile"><img src="assets/case_profile.png" alt="The 43 benchmark tasks grouped by application domain, PRD objective, and language combination"></a><figcaption>43 tasks across application domains, PRD objectives, and language combinations. Open the figure for detail.</figcaption></figure>
+      </div>
+      <div class="acceptance-core">
+        <div class="verdict-key"><div><span class="status covered">Covered</span><strong>1</strong><p>All conditions fulfilled</p></div><div><span class="status partial">Partial</span><strong>0.5</strong><p>Real but incomplete fulfillment</p></div><div><span class="status missing">Missing</span><strong>0</strong><p>A required condition is unmet</p></div></div>
+        <div class="scoring-rule"><h3>Credit follows the contract.</h3><p><strong>Case score = weighted fulfillment ÷ total weight × 100.</strong> System scores average cases equally. Complete delivery requires a score of at least <strong>95</strong> and <strong>zero Missing</strong> Code Points.</p><p>Unresolved evidence blocks a final score. Trace signals and quality observations help explain the result.</p></div>
+      </div>
+      <div class="cascade">
+        <div class="cascade-heading"><span class="card-label">Inside the scorer</span><h3>One contract. Three evidence stages.</h3></div>
+        <div class="stage-tabs" role="tablist" aria-label="Scoring stages">
+          <button class="stage-tab active" type="button" role="tab" aria-selected="true" data-stage="l0">L0 · Contract</button>
+          <button class="stage-tab" type="button" role="tab" aria-selected="false" data-stage="l1">L1 · Localization</button>
+          <button class="stage-tab" type="button" role="tab" aria-selected="false" data-stage="l2">L2 · Judgment</button>
+        </div>
+        <div class="stage-panel" id="stage-panel" role="tabpanel">
+          <strong>Conclusive violations only</strong>
+          <p>A complete inspected scope can establish that an explicit acceptance constraint is violated. Otherwise evaluation continues. Name presence alone never earns behavioral credit.</p>
+          <span>Input: frozen contract + reconstructed patch <b>→</b> Output: Missing or defer</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-results" id="results">
+      <div class="section-head">
+        <p class="section-kicker">03 / Benchmark results</p>
+        <h2>How much of the request was delivered?</h2>
+        <p>11 configurations, evaluated on the same 43 tasks. Score measures fulfillment; success counts complete deliveries.</p>
+      </div>
+      <div class="result-highlights">
+        <div class="highlight-primary"><span class="card-label">Best complete delivery</span><strong>14.0%</strong><p>GPT-5.6-Sol, unified minimal scaffold</p></div>
+        <div><span class="card-label">Highest mean score</span><strong>78.08</strong><p>GPT-5.6-Sol out of 100</p></div>
+        <div><span class="card-label">Evaluator agreement</span><strong>95.2%</strong><p>Expert consensus; 17.2 percentage points above the strongest comparison judge</p></div>
+      </div>
+      <figure class="paper-figure results-figure">
+        <a href="assets/model_scores.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size model results chart"><img src="assets/model_scores.png" alt="Mean functional score plus or minus standard error for all eleven model and scaffold configurations"></a>
+        <figcaption>All 11 configurations; blue denotes the unified scaffold and amber denotes native scaffolds. Tap the figure for detail; the table gives exact values.</figcaption>
+      </figure>
+      <div class="table-shell">
+        <div class="table-heading"><h3>Reported model performance</h3><span>43 cases · mean ± SE</span></div>
+        <div class="table-scroll">
+          <table class="leaderboard">
+            <thead><tr><th scope="col">Model</th><th scope="col">Score (mean ± SE)</th><th scope="col">Success rate</th></tr></thead>
+            <tbody>
+              <tr class="group-row"><th colspan="3" scope="rowgroup">Unified minimal scaffold</th></tr>
+              <tr class="leader-row"><th scope="row">GPT-5.6-Sol</th><td>78.08 ± 2.71</td><td>14.0%</td></tr>
+              <tr><th scope="row">GLM-5.2</th><td>68.80 ± 3.72</td><td>9.3%</td></tr>
+              <tr><th scope="row">Qwen3.7-Max</th><td>66.70 ± 3.45</td><td>7.0%</td></tr>
+              <tr><th scope="row">Kimi-K2.6</th><td>63.09 ± 3.79</td><td>4.7%</td></tr>
+              <tr><th scope="row">Opus-4.8</th><td>61.68 ± 4.39</td><td>7.0%</td></tr>
+              <tr><th scope="row">Gemini-3.1-Pro-Preview</th><td>61.30 ± 3.84</td><td>2.3%</td></tr>
+              <tr><th scope="row">DeepSeek-V4-Pro</th><td>61.00 ± 3.65</td><td>9.3%</td></tr>
+              <tr><th scope="row">MiniMax-M2.7</th><td>52.13 ± 3.64</td><td>2.3%</td></tr>
+              <tr><th scope="row">Qwen3.8-27B</th><td>12.25 ± 3.12</td><td>0.0%</td></tr>
+              <tr class="group-row"><th colspan="3" scope="rowgroup">Native scaffolds</th></tr>
+              <tr><th scope="row">GPT-5.6-Sol (Codex)</th><td>76.78 ± 2.81</td><td>14.0%</td></tr>
+              <tr><th scope="row">Qwen3.7-Max (QwenCode)</th><td>65.69 ± 3.83</td><td>11.6%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Scaffold groups follow the paper’s main table.</p>
+      </div>
+      <div class="difficulty-feature">
+        <div class="difficulty-copy"><span class="section-kicker">Task difficulty</span><h3>More to infer. Harder to deliver.</h3><p>When a larger share of acceptance points must be inferred from the PRD, grouped mean scores across eight primary models are 75.0, 61.6, and 56.8 for the three bands.</p></div>
+        <figure class="paper-figure difficulty-figure"><a href="assets/difficulty_by_requirements.png" target="_blank" rel="noopener noreferrer"><img src="assets/difficulty_by_requirements.png" alt="Model scores across three bands of derived or implicit Code Point share: under 25 percent, 25 to 50 percent, and over 50 percent"></a><figcaption>Derived or implicit Code Point share: &lt;25%, 25–50%, &gt;50%. Open the paper figure for detail.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section section-diagnosis" id="diagnosis">
+      <div class="section-head narrow">
+        <p class="section-kicker">04 / Evidence</p>
+        <h2>Beyond one score.</h2>
+        <p>Attribution, code quality, and execution observability.</p>
+      </div>
+<article class="evidence-view">
+        <div class="evidence-heading"><span class="evidence-number">01</span><div><h3>Symptom–signal attribution</h3><p>What failed, and which trace signals accompany it?</p></div></div>
+        <div class="diagnosis-grid">
+          <figure class="paper-figure loss-figure"><img src="assets/weighted_loss.png" alt="Weighted loss across eight models, decomposed into contract, integration, test-delivery, and incomplete-implementation symptoms"><figcaption>Four mutually exclusive symptoms account for each model's acceptance shortfall.</figcaption></figure>
+          <div class="diagnosis-notes"><div><strong>72.0%</strong><p>of pooled weighted loss comes from incomplete implementation and integration or registration gaps.</p></div><div><strong>Different gaps, different repairs</strong><p>An incomplete handler needs behavior; an unregistered handler needs a connection. Cited Code Point evidence distinguishes them.</p></div></div>
+        </div>
+      <figure class="paper-figure signal-figure"><a href="assets/symptom_signal.png" target="_blank" rel="noopener"><img src="assets/symptom_signal.png" alt="Eight-model heatmap of case-level co-occurrence between four outcome symptoms and six process signals"></a><figcaption>All eight primary models, on a shared color scale. Click to enlarge. Co-occurrence directs investigation; it does not establish a cause.</figcaption></figure>
+<p class="signal-legend">Columns: verification gap · error-recovery failure · incomplete implementation evidence · context-retrieval failure · contract-alignment failure · final self-check gap.</p>
+</article>
+<article class="evidence-view">
+        <div class="evidence-heading"><span class="evidence-number">02</span><div><h3>Code quality</h3><p>How does the implementation measure up?</p></div></div>
+        <p class="evidence-copy">Conventions, architecture, naming, and test delivery complement functional fulfillment.</p>
+        <div class="table-shell"><div class="table-scroll"><table class="leaderboard observations-table"><thead><tr><th scope="col">Model</th><th scope="col">Convention</th><th scope="col">Architecture</th><th scope="col">Naming contract</th><th scope="col">Test delivery</th></tr></thead><tbody><tr class="group-row"><th colspan="5" scope="rowgroup">Unified minimal scaffold</th></tr><tr><th scope="row">GPT-5.6-Sol</th><td>58.2</td><td>68.4</td><td>94.3</td><td>47.2</td></tr><tr><th scope="row">GLM-5.2</th><td>57.7</td><td>66.9</td><td>93.2</td><td>51.1</td></tr><tr><th scope="row">Qwen3.7-Max</th><td>52.5</td><td>62.8</td><td>94.0</td><td>45.4</td></tr><tr><th scope="row">Kimi-K2.6</th><td>57.4</td><td>65.1</td><td>95.5</td><td>43.2</td></tr><tr><th scope="row">Opus-4.8</th><td>54.9</td><td>65.9</td><td>89.9</td><td>49.6</td></tr><tr><th scope="row">Gemini-3.1-Pro-Preview</th><td>48.9</td><td>63.2</td><td>93.0</td><td>41.5</td></tr><tr><th scope="row">DeepSeek-V4-Pro</th><td>53.1</td><td>64.0</td><td>91.7</td><td>22.3</td></tr><tr><th scope="row">MiniMax-M2.7</th><td>51.1</td><td>63.6</td><td>92.4</td><td>36.2</td></tr><tr class="group-row"><th colspan="5" scope="rowgroup">Native scaffolds</th></tr><tr><th scope="row">GPT-5.6-Sol (Codex)</th><td>59.1</td><td>78.2</td><td>93.2</td><td>55.3</td></tr><tr><th scope="row">Qwen3.7-Max (QwenCode)</th><td>59.5</td><td>67.9</td><td>95.5</td><td>38.3</td></tr></tbody></table></div><p class="table-note">Test delivery uses the nine cases whose requirements call for tests. Syntax-check scores range from 98.7 to 99.8. Both observation tables cover the ten settings with quality and trace records.</p></div>
+      </article>
+<article class="evidence-view">
+<div class="evidence-heading"><span class="evidence-number">03</span><div><h3>Execution observability</h3><p>Tool activity and verification after the final edit.</p></div></div>
+<div class="table-shell"><div class="table-scroll"><table class="leaderboard observations-table"><thead><tr><th scope="col">Model</th><th scope="col">Verification commands</th><th scope="col">Self checks</th><th scope="col">Post-edit verified</th><th scope="col">Tool uses</th></tr></thead><tbody><tr class="group-row"><th colspan="5" scope="rowgroup">Unified minimal scaffold</th></tr><tr><th scope="row">GPT-5.6-Sol</th><td>10.4</td><td>8.4</td><td>5/43</td><td>62.0</td></tr><tr><th scope="row">GLM-5.2</th><td>5.9</td><td>4.0</td><td>11/43</td><td>122.8</td></tr><tr><th scope="row">Qwen3.7-Max</th><td>4.7</td><td>4.3</td><td>4/43</td><td>75.9</td></tr><tr><th scope="row">Kimi-K2.6</th><td>8.0</td><td>6.9</td><td>10/43</td><td>110.1</td></tr><tr><th scope="row">Opus-4.8</th><td>4.8</td><td>3.1</td><td>14/43</td><td>59.8</td></tr><tr><th scope="row">Gemini-3.1-Pro-Preview</th><td>4.6</td><td>3.4</td><td>3/43</td><td>73.9</td></tr><tr><th scope="row">DeepSeek-V4-Pro</th><td>4.4</td><td>4.3</td><td>0/43</td><td>95.8</td></tr><tr><th scope="row">MiniMax-M2.7</th><td>5.8</td><td>5.3</td><td>10/43</td><td>84.8</td></tr><tr class="group-row"><th colspan="5" scope="rowgroup">Native scaffolds</th></tr><tr><th scope="row">GPT-5.6-Sol (Codex)</th><td>20.3</td><td>14.2</td><td>16/43</td><td>116.7</td></tr><tr><th scope="row">Qwen3.7-Max (QwenCode)</th><td>1.7</td><td>0.7</td><td>17/43</td><td>97.2</td></tr></tbody></table></div><p class="table-note">Counts are per-case means, except post-edit verification: cases with a successful project-verification command after the final edit, out of 43.</p></div>
+</article>
+    </section>
+
+    <section class="section section-findings" id="findings">
+      <div class="section-head">
+        <p class="section-kicker">05 / Further findings</p>
+        <h2>Evidence behind the verdicts.</h2>
+        <p>Expert agreement and control patches establish evaluation validity; repeated runs and interventions show what the resulting diagnosis can reveal.</p>
+      </div>
+      <article class="finding-row">
+        <div class="finding-evidence"><h3>Agreement with expert consensus</h3><div class="finding-table-scroll"><table class="finding-table agreement-table"><thead><tr><th>Judge</th><th>Agreement</th><th>Weighted κ</th><th>Severe dis.</th></tr></thead><tbody><tr><th>Full pipeline</th><td>95.2%</td><td>0.945</td><td>0.0%</td></tr><tr><th>Without contract grounding</th><td>70.3%</td><td>0.595</td><td>9.7%</td></tr><tr><th>Without tiered judgment</th><td>87.7%</td><td>0.843</td><td>1.5%</td></tr><tr><th>Without checklist aggregation</th><td>76.3%</td><td>0.677</td><td>5.9%</td></tr><tr><th>Vanilla LLM judge</th><td>77.6%</td><td>0.686</td><td>4.3%</td></tr><tr><th>Vanilla LLM with contract</th><td>76.0%</td><td>0.652</td><td>8.3%</td></tr><tr><th>Agent-as-a-judge with contract</th><td>78.0%</td><td>0.726</td><td>1.5%</td></tr></tbody></table></div></div>
+        <div class="finding-copy"><span>Expert agreement</span><h3>The evaluator aligns with expert judgment.</h3><p>The full pipeline reaches <strong>95.2% agreement</strong> and <strong>0.945 weighted κ</strong> over the fixed 750-point reference, with no severe Covered–Missing inversions. Each component contributes to this result.</p></div>
+      </article>
+      <article class="finding-row">
+        <div class="finding-evidence"><h3>Positive and negative controls</h3><table class="finding-table"><thead><tr><th>Patch</th><th>Score / 100</th></tr></thead><tbody><tr><th>Accepted reference</th><td>98.35</td></tr><tr><th>Empty</th><td>0.00</td></tr><tr><th>Unrelated, same repository</th><td>0.00</td></tr><tr><th>Applicable cross-case</th><td>0.00</td></tr><tr><th>Identifier only</th><td>4.03</td></tr></tbody></table></div>
+        <div class="finding-copy"><span>Control checks</span><h3>Credit tracks fulfillment, not superficial matches.</h3><p>Accepted references average <strong>98.35</strong>; empty and irrelevant patches earn no credit. Experts checked the reference gaps against required PRD details.</p></div>
+      </article>
+      <article class="finding-row">
+        <div class="finding-evidence stability-evidence"><figure class="paper-figure finding-image"><img src="assets/run_stability.png" alt="Any-run and every-run Code Point coverage and case success across three Qwen3.7-Max executions"><figcaption>Any-run and every-run acceptance across three executions.</figcaption></figure><h3>Mean variation across 43 cases</h3><table class="finding-table"><thead><tr><th>Case-level measure</th><th>Execution</th><th>Fixed-patch judging</th></tr></thead><tbody><tr><th>Standard deviation</th><td>8.77</td><td>2.36</td></tr><tr><th>Range</th><td>16.34</td><td>4.46</td></tr></tbody></table><p class="finding-note">Three runs each. Scores are measured per case before averaging, so opposing changes do not cancel out.</p></div>
+        <div class="finding-copy"><span>Stability</span><h3>Execution changes more than judgment.</h3><p>The table compares each case across three executions and three judgments of the same Run 1 patches. Execution varies <strong>3.72× more by standard deviation</strong> and <strong>3.67× more by range</strong>. The figure separately shows why any-run and every-run success differ.</p></div>
+      </article>
+      <article class="finding-row">
+        <div class="finding-evidence"><h3>Static knowledge inputs</h3><table class="finding-table"><thead><tr><th>Input</th><th>Mean ± SE</th><th>Δ</th></tr></thead><tbody><tr><th>No knowledge</th><td>58.54 ± 5.11</td><td>—</td></tr><tr><th>Locators only</th><td>57.80 ± 4.84</td><td>−0.74</td></tr><tr><th>Repository-matched</th><td>59.23 ± 4.77</td><td>+0.69</td></tr><tr><th>Shared long context</th><td>57.03 ± 5.22</td><td>−1.51</td></tr></tbody></table><p class="finding-note">Paired comparison on the 28 cases common to all four inputs; the control is specific to this comparison.</p></div>
+        <div class="finding-copy"><span>Knowledge</span><h3>More context alone does not ensure delivery.</h3><p>Static knowledge changes mean score by <strong>−1.51 to +0.69</strong> points in the paired comparison. How context enters implementation matters more than its mere availability.</p></div>
+      </article>
+      <article class="finding-row">
+        <figure class="paper-figure finding-evidence finding-image"><img src="assets/harness_diagnosis.png" alt="Example of symptom and trace evidence guiding a harness retrieval repair, followed by scores for three harness releases"><figcaption>A representative repair illustrates the diagnosis process; the release comparison uses the same 43 tasks.</figcaption></figure>
+        <div class="finding-copy"><span>Harness</span><h3>Diagnosis points to a concrete repair.</h3><p>Trace-linked evidence identifies a missed entry path. Across three platform harness releases, mean score rises from <strong>59.37 to 63.04</strong> on the fixed suite, a <strong>3.67-point</strong> gain from combined changes.</p></div>
+      </article>
+      <article class="trend-feature">
+        <div class="trend-heading"><span class="section-kicker">Platform observation</span><h3>Adoption and delivery, February–August.</h3><p>February is the predeployment reference month. From February to August, monthly median code adoption moves from 64.76% to 86.37%, while average delivery time moves from 30.36 to 14.03 days.</p></div>
+        <figure class="paper-figure trend-figure"><a href="assets/platform_trend_feb_aug.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size February–August platform trend"><picture><source media="(max-width: 690px)" srcset="assets/platform_trend_feb_aug_mobile.png"><img src="assets/platform_trend_feb_aug.png" alt="From February through August, monthly median code adoption rates are 64.76, 70.94, 72.48, 74.04, 83.33, 86.74, and 86.37 percent; average delivery times are 30.36, 23.89, 19.74, 18.55, 18.07, 21.72, and 14.03 days"></picture></a><figcaption>Monthly platform observations; February precedes benchmark deployment. Vertical axes start at 60% and 10 days, respectively. The trend is observational.</figcaption></figure>
+      </article>
+    </section>
+
+    <section class="section section-case" id="case">
+      <div class="section-head">
+        <p class="section-kicker">06 / A real task, explained</p>
+        <h2>Change the service.<br>Keep the customer experience.</h2>
+        <p>A real benefit-service migration, reconstructed from an initial migration document and later user clarifications. Four entry points, one shared pipeline, and 17 acceptance contracts.</p>
+      </div>
+      <div class="workflow-story">
+        <article class="workflow-step">
+          <span class="workflow-number">01</span>
+          <div><span class="workflow-label">Intent Preserving PRD Reconstruction</span><h3>Start with what the user needs.</h3>
+            <div class="task-request"><span>Initial user request · translated excerpt</span><p>Move the existing benefit query to renderNew. The delivery entry is renderXfqDeliveryData. Read the code and background, then clarify the requirements first.</p></div>
+            <div class="workflow-pair source-dialogue"><div><strong>User · later clarification</strong><p>“renderModuleVO is already used by queryRenderNew. You need a new field.”</p></div><div><strong>Assistant · translated excerpt</strong><p>“The queryNormalCc result needs its own context field; it cannot reuse renderModuleVO.”</p></div></div>
+            <p class="workflow-reconcile">Another user clarification asks whether an early return would discard other sources. That becomes a selective-replacement contract.</p>
+            <div class="real-entrypoints"><span>Campaign</span><span>Landing page</span><span>Promotion</span><span>Discovery</span></div>
+            <p>Customers should still see the right action: claim a benefit, receive a direct grant, or use a benefit they already hold.</p>
+          </div>
+        </article>
+        <article class="workflow-step">
+          <span class="workflow-number">02</span>
+          <div><span class="workflow-label">Noise Filtering Bidirectional Synthesis</span><h3>Make the required behavior concrete.</h3>
+            <p>Choose a situation from the real PRD. Each one must survive the migration.</p>
+            <div class="scenario-options" role="group" aria-label="Customer situation">
+              <button type="button" class="scenario-choice active" data-scenario="unclaimed" aria-pressed="true">Not yet claimed</button>
+              <button type="button" class="scenario-choice" data-scenario="claimed" aria-pressed="false">Already claimed</button>
+              <button type="button" class="scenario-choice" data-scenario="usable" aria-pressed="false">Usable-only display</button>
+            </div>
+            <div class="scenario-scene" aria-live="polite">
+              <div class="customer-screen"><span>Customer experience</span><strong id="scenario-action">Claim your base benefit</strong><p id="scenario-customer">On the campaign page, the base benefit has not been claimed.</p></div>
+              <div class="scenario-rule"><span>Frozen requirement</span><strong id="scenario-contract">urgeClaimType = base</strong><p id="scenario-evidence">The state branch must reach conversion with the base-only claim scope.</p><small id="scenario-points">PRD behavior matrix · scope semantics: CP-11</small></div>
+            </div>
+            <p class="workflow-reconcile">The complete task freezes <strong>17 weighted Code Points</strong>, spanning configuration, request routing, source coexistence, and adapter compatibility.</p>
+          </div>
+        </article>
+        <article class="workflow-step">
+          <span class="workflow-number">03</span>
+          <div><span class="workflow-label">Reference Grounded Contract Validation</span><h3>Follow the implementation across boundaries.</h3>
+            <div class="migration-flow" aria-label="Required integration path">
+              <div class="flow-node"><span>Entry</span><strong>Existing decision pipeline</strong></div>
+              <div class="flow-connector" aria-hidden="true">↓</div>
+              <div class="flow-paths"><div><span class="flow-tag">Unified enabled</span><strong>New service → separate result → new conversion</strong></div><div><span class="flow-tag">Unified disabled</span><strong>Existing legacy query and conversion</strong></div></div>
+              <div class="flow-connector" aria-hidden="true">↓</div>
+              <div class="flow-node flow-merge"><span>Preserve alongside either path</span><strong>Unrelated source contributions</strong></div>
+              <div class="flow-connector" aria-hidden="true">↓</div>
+              <div class="flow-node flow-output"><span>Exit</span><strong>Placement response with the required filtering and ordering</strong></div>
+            </div>
+            <p>A declared client is one piece. Evidence must also show the live call path, the returned data, and the placement-specific behavior.</p>
+          </div>
+        </article>
+        <article class="workflow-step">
+          <span class="workflow-number">04</span>
+          <div><span class="workflow-label">Symptom–Signal Attribution</span><h3>Make every review question traceable.</h3>
+            <div class="real-checks">
+              <div><span>CP-03 · Reachability</span><strong>Does the decision entry actually call the new service?</strong><p>Follow configuration into the active query branch.</p></div>
+              <div><span>CP-14 · Coexistence</span><strong>Do unrelated results survive conversion?</strong><p>Inspect source selection and any early-return branch.</p></div>
+              <div><span>CP-17 · Compatibility</span><strong>Does discovery keep filtering, deduplication, and sorting?</strong><p>Trace the new conversion through the existing response path.</p></div>
+            </div>
+            <p class="workflow-reconcile">An unmet contract identifies <strong>which behavior needs attention</strong>. Code evidence and execution traces then guide inspection of the relevant branch.</p>
+          </div>
+        </article>
+      </div>
+      <p class="example-provenance">Adapted from a real benchmark task. Business labels are public aliases. The opening uses translated original conversation excerpts; customer situations show required behavior. <a href="https://github.com/TianqiLiu1/PACE-Bench/tree/main/examples/anonymized/legacy_source_migration">Read the PRD and all 17 contracts ↗</a></p>
+    </section>
+
+    <section class="section section-citation" id="cite">
+      <div class="section-head narrow">
+        <p class="section-kicker">07 / Cite</p>
+        <h2>Citation</h2>
+        <p>If you use PACE-Bench, please cite the <a href="https://arxiv.org/abs/2610.26394" target="_blank" rel="noopener noreferrer">arXiv paper</a>:</p>
+      </div>
+      <div class="citation-box">
+        <button id="copy-citation" type="button" aria-label="Copy BibTeX citation">Copy BibTeX</button>
+        <pre id="citation-text">@misc{liu2026pacebench,
+  title = {When Coding Agents Outpace Review: Evaluating PRD-Driven Development in Mature Enterprise Repositories},
+  author = {Tianqi Liu and Yandong Guan and Songze Li and Wenkai Wang and Gang Yu and Chengfei Lv},
+  year = {2026},
+  eprint = {2610.26394},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.SE},
+  url = {https://arxiv.org/abs/2610.26394}
+}</pre>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div><strong>PACE-Bench</strong><span>PRD-Anchored Coding-agent Evaluation for enterprise incremental development.</span></div><div><a href="#top">Back to top ↑</a><a href="https://github.com/TianqiLiu1/PACE-Bench" target="_blank" rel="noopener noreferrer">Source code ↗</a></div></footer>
+  <dialog class="figure-viewer" id="figure-viewer" aria-label="Enlarged figure">
+    <div class="figure-viewer-bar"><strong>Figure detail</strong><div class="figure-viewer-controls"><button type="button" id="figure-zoom-out" aria-label="Zoom out">−</button><output id="figure-zoom-label">100%</output><button type="button" id="figure-zoom-in" aria-label="Zoom in">+</button><button type="button" id="figure-zoom-reset">Fit</button><button type="button" id="figure-zoom-close" aria-label="Close figure">×</button></div></div>
+    <div class="figure-viewer-stage"><img id="figure-viewer-image" alt=""></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

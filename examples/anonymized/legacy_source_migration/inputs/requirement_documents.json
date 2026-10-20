@@ -1,0 +1,11 @@
+{
+  "documents": [
+    {
+      "document_id": "migration-mapping",
+      "name": "migration-requirement-mapping.md",
+      "matched": true,
+      "confidence": 1.0,
+      "content": "# Benefit delivery migration mapping\n\nThe existing mktRead and queryNewMktRead queries converge on queryNormalCc, which calls renderNew. Four placement roles are covered: campaign, landing, promotion, and discovery.\n\nThe new behavior controls are claim type, direct-grant type, use type, and usable-use-only. The old mktAction and frontend-material options are not migrated.\n\n| Placement | Existing behavior | Required behavior |\n| --- | --- | --- |\n| Campaign | State-dependent prompt | Unclaimed: claim base; already claimed: use all |\n| Campaign | Usable-only display | Only usable use candidates |\n| Campaign | Direct grant | Base direct grant |\n| Landing | State-dependent prompt | Unclaimed: claim base; already claimed: use all |\n| Landing | Usable-only display | Only usable use candidates |\n| Landing | Use all follow-up/additional benefits | Use all |\n| Promotion | Ordinary follow-up direct grant | All direct grants; direct and directExtra |\n| Discovery | Ordinary follow-up claim | Claim all |\n| Discovery | Ordinary follow-up direct grant | All direct grants; direct and directExtra |\n\nThis is an English translation of the initially supplied mapping document. Placement names are public aliases; internal paths and configuration screenshots are omitted. Later clarifications are recorded separately.\n"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pace-method-artifact"
+version = "0.3.0"
+description = "Shareable reference implementation for PRD-anchored coding-agent evaluation"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+pace = "pace.workflow:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

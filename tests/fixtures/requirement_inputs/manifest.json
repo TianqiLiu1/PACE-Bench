@@ -1,0 +1,9 @@
+{
+  "case_id": "fixture_task_board",
+  "title": "Task board filters",
+  "sources": {
+    "conversation": "conversation.jsonl",
+    "requirement_documents": "requirement_documents.json",
+    "changed_files": "changed_files.json"
+  }
+}

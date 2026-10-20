@@ -1,0 +1,44 @@
+{
+  "source": "Latest arXiv manuscript appendix",
+  "source_file": "sections/appendix_supplement.tex",
+  "source_sha256": "23e3f751db9121111aec1e12ecfeff5ee92bff8e4d8f00525a2fc158d7f450b3",
+  "prompts": {
+    "agent_task.md": {
+      "appendix_title": "Agent task instruction",
+      "sha256": "5bffb306b850cf6668e5c7dc2a124ab4e013fea9dea7c46822f95175d51324ea"
+    },
+    "prd_standardization.md": {
+      "appendix_title": "Requirement reconstruction",
+      "sha256": "ec777f2a0101ab936e0d79f3582c4b3c0cb4d8d0452ac83b81b397f4cf2b57aa"
+    },
+    "code_point_forward.md": {
+      "appendix_title": "Requirement view: PRD only",
+      "sha256": "b7516ef8f9473becb999f239b7cfe79ae5e796c11c7ddad6c155c55312c69f23"
+    },
+    "code_point_backward.md": {
+      "appendix_title": "Implementation view: reference diff only",
+      "sha256": "82f39c97c0799be68130331f459b751851350b121d4117cc08560d7f169a4ae4"
+    },
+    "code_point_reconciliation.md": {
+      "appendix_title": "Reconciliation and automated refinement",
+      "sha256": "1ea7fa2a3c71be4a7c0bf6cc8306ef53b583e441c5efdc1411e1582aca17c959"
+    },
+    "semantic_audit.md": {
+      "appendix_title": "Contract audit",
+      "sha256": "7520a12b1e2d6a93cbe1ee757eda3741c9712b3bdc29e46d5a9e92e75a3f8e1b"
+    },
+    "semantic_judge.md": {
+      "appendix_title": "Functional judge: fixed criterion scope",
+      "sha256": "7597147aa656d34f73e0ee9e053ab576dc067b350bb6bc98d9947d0258ec1635"
+    },
+    "checklist_schema.md": {
+      "appendix_title": "Checklist schema for the complete protocol",
+      "sha256": "cfb2afbef2df475aa21d69b3b762deebffcc1d5d6dfa41acc96e35ae6bcee1a8"
+    },
+    "quality_observations.md": {
+      "appendix_title": "Quality observations",
+      "sha256": "83e0399bfdddc992de66874a19c1cdb480c77c6e6872cb0eb7c5af2883790b43"
+    }
+  },
+  "paper": "arXiv:2610.26394"
+}
