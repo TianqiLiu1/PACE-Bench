@@ -164,24 +164,3 @@ document.getElementById('figure-zoom-close').addEventListener('click', () => {
   if (typeof viewer.close === 'function') viewer.close();
   else viewer.removeAttribute('open');
 });
-
-// Required customer behavior from the anonymized real task's PRD.
-const customerScenarios = {
-  unclaimed: {action:'Claim your base benefit', customer:'On the campaign page, the base benefit has not been claimed.', contract:'urgeClaimType = base', evidence:'The state branch must reach conversion with the base-only claim scope.', points:'PRD behavior matrix · scope semantics: CP-11'},
-  claimed: {action:'Use your benefits', customer:'On the campaign page, the base benefit has already been claimed.', contract:'urgeUseType = all', evidence:'Conversion must include both benefit categories, rather than follow-up benefits alone.', points:'PRD behavior matrix · scope semantics: CP-11'},
-  usable: {action:'Show available benefits', customer:'The usable-only display option is enabled.', contract:'onlyUrgeUseAvailable = true', evidence:'The shared filter must run on the actual new-source conversion path.', points:'Shared filtering: CP-09 and CP-10'}
-};
-document.querySelectorAll('.scenario-choice').forEach(button => {
-  button.addEventListener('click', () => {
-    document.querySelectorAll('.scenario-choice').forEach(item => {
-      const active = item === button;
-      item.classList.toggle('active', active);
-      item.setAttribute('aria-pressed', String(active));
-    });
-    const scene = customerScenarios[button.dataset.scenario];
-    Object.entries(scene).forEach(([key, text]) => {
-      document.getElementById(`scenario-${key}`).textContent = text;
-    });
-    transitionContent(document.querySelector('.scenario-scene'));
-  });
-});

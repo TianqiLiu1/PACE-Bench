@@ -437,9 +437,10 @@ section[id]{scroll-margin-top:110px}
 .difficulty-copy h3{font-size:clamp(1.7rem,2.8vw,2.5rem);margin:10px 0 16px;color:#1d496b}
 .difficulty-copy p{max-width:340px;color:#526d82;font-size:.95rem;margin:0}
 .difficulty-figure{min-width:0;padding:16px;box-shadow:none}
-.difficulty-figure a{display:block;overflow-x:auto}
-.difficulty-figure img{min-width:620px}
-.difficulty-feature,.difficulty-figure{min-width:0;max-width:100%}
+.difficulty-figure a{display:block}
+.difficulty-figure img{width:100%;min-width:0;max-width:100%;height:auto}
+.difficulty-feature{min-width:0;width:100%;max-width:1184px}
+.difficulty-figure{min-width:0;max-width:100%}
 .difficulty-figure{width:100%;overflow:hidden}
 @media(max-width:800px){
  .difficulty-feature{grid-template-columns:1fr;padding:22px;gap:18px}
@@ -631,3 +632,11 @@ section[id]{scroll-margin-top:110px}
 .flow-connector{font-size:1.15rem;line-height:1;color:#76a5c5}
 
 .source-dialogue{margin-top:16px}.source-dialogue p{overflow-wrap:anywhere}
+
+/* Follow one real acceptance contract through the complete workflow. */
+.case-brief{padding:22px 28px;margin:0 0 26px 74px;border-left:3px solid #6296ba;background:#edf4f8;border-radius:0 12px 12px 0}
+.case-brief p{margin:0;color:#355872;font-size:.95rem}
+.case-contract{margin-top:18px;padding:20px;border:1px solid #b9d5e6;background:#edf6fb;border-radius:11px}
+.case-contract p{margin-bottom:12px;color:#234f70}
+.contract-field{display:inline-block;font:.72rem/1.5 ui-monospace,SFMono-Regular,monospace;color:#416a87;margin:5px 14px 0 0}
+@media(max-width:690px){.case-brief{margin-left:48px;padding:18px 16px}.case-contract{padding:16px}.workflow-step p,.case-brief p{overflow-wrap:anywhere}}

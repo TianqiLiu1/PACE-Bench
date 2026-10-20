@@ -224,64 +224,55 @@
     <section class="section section-case" id="case">
       <div class="section-head">
         <p class="section-kicker">06 / A real task, explained</p>
-        <h2>Change the service.<br>Keep the customer experience.</h2>
-        <p>A real benefit-service migration, reconstructed from an initial migration document and later user clarifications. Four entry points, one shared pipeline, and 17 acceptance contracts.</p>
+        <h2>Replace one service.<br>Preserve the whole experience.</h2>
+        <p>A benefit-service migration from the released real case: follow one requirement from the original conversation to a checkable delivery contract.</p>
       </div>
       <div class="workflow-story">
+        <div class="case-brief"><span class="workflow-label">The task in plain language</span><p>A customer visits a page to claim or use a benefit. Behind that page, several services supply results. The developer must replace the old benefit service across <strong>campaign, landing, promotion, and discovery</strong> pages while keeping other sources and existing page behavior working.</p></div>
         <article class="workflow-step">
           <span class="workflow-number">01</span>
-          <div><span class="workflow-label">Intent Preserving PRD Reconstruction</span><h3>Start with what the user needs.</h3>
-            <div class="task-request"><span>Initial user request · translated excerpt</span><p>Move the existing benefit query to renderNew. The delivery entry is renderXfqDeliveryData. Read the code and background, then clarify the requirements first.</p></div>
-            <div class="workflow-pair source-dialogue"><div><strong>User · later clarification</strong><p>“renderModuleVO is already used by queryRenderNew. You need a new field.”</p></div><div><strong>Assistant · translated excerpt</strong><p>“The queryNormalCc result needs its own context field; it cannot reuse renderModuleVO.”</p></div></div>
-            <p class="workflow-reconcile">Another user clarification asks whether an early return would discard other sources. That becomes a selective-replacement contract.</p>
-            <div class="real-entrypoints"><span>Campaign</span><span>Landing page</span><span>Promotion</span><span>Discovery</span></div>
-            <p>Customers should still see the right action: claim a benefit, receive a direct grant, or use a benefit they already hold.</p>
+          <div><span class="workflow-label">Intent Preserving PRD Reconstruction</span><h3>Turn the conversation into a complete request.</h3>
+            <div class="task-request"><span>User · initial request, translated excerpt</span><p>“Move that logic to renderNew. … Read the code and background, then clarify the requirements first.”</p></div>
+            <div class="workflow-pair source-dialogue"><div><strong>User · later clarification</strong><p>“A strategy can query multiple sources and therefore has multiple conversion paths. If you return early to convert one result, will the other source results be ignored?”</p></div><div><strong>Assistant · translated excerpt</strong><p>“Only the migration targets should be replaced; renderModuleVO must always be retained.”</p></div></div>
+            <p class="workflow-reconcile"><strong>Output → Standardized PRD.</strong> The migration document and user clarifications establish the final scope: use the new service, isolate its results, and preserve independent source contributions.</p>
           </div>
         </article>
         <article class="workflow-step">
           <span class="workflow-number">02</span>
-          <div><span class="workflow-label">Noise Filtering Bidirectional Synthesis</span><h3>Make the required behavior concrete.</h3>
-            <p>Choose a situation from the real PRD. Each one must survive the migration.</p>
-            <div class="scenario-options" role="group" aria-label="Customer situation">
-              <button type="button" class="scenario-choice active" data-scenario="unclaimed" aria-pressed="true">Not yet claimed</button>
-              <button type="button" class="scenario-choice" data-scenario="claimed" aria-pressed="false">Already claimed</button>
-              <button type="button" class="scenario-choice" data-scenario="usable" aria-pressed="false">Usable-only display</button>
-            </div>
-            <div class="scenario-scene" aria-live="polite">
-              <div class="customer-screen"><span>Customer experience</span><strong id="scenario-action">Claim your base benefit</strong><p id="scenario-customer">On the campaign page, the base benefit has not been claimed.</p></div>
-              <div class="scenario-rule"><span>Frozen requirement</span><strong id="scenario-contract">urgeClaimType = base</strong><p id="scenario-evidence">The state branch must reach conversion with the base-only claim scope.</p><small id="scenario-points">PRD behavior matrix · scope semantics: CP-11</small></div>
-            </div>
-            <p class="workflow-reconcile">The complete task freezes <strong>17 weighted Code Points</strong>, spanning configuration, request routing, source coexistence, and adapter compatibility.</p>
+          <div><span class="workflow-label">Noise Filtering Bidirectional Synthesis</span><h3>Make “keep other results” an acceptance contract.</h3>
+            <div class="workflow-pair"><div><strong>Requirement view</strong><p>The PRD requires selective replacement: remove migrated legacy results, retain independent results.</p></div><div><strong>Implementation view</strong><p>The reference diff supplies the change context. Reconciliation links required behavior to the query and conversion boundaries.</p></div></div>
+            <div class="case-contract"><span class="workflow-label">CP-14 · Selective legacy suppression</span><p><strong>When unified data is present, suppress only migrated legacy additions; preserve unrelated additions without a global early return.</strong></p><span class="contract-field">source: explicit</span><span class="contract-field">weight: 1.275</span><span class="contract-field">3 semantic criteria</span></div>
+            <p class="workflow-reconcile"><strong>Output → 17 reviewed Code Points.</strong> CP-14 is one of them. CP-12 separately requires a dedicated result field; CP-17 preserves discovery filtering, deduplication, and ordering.</p>
           </div>
         </article>
         <article class="workflow-step">
           <span class="workflow-number">03</span>
-          <div><span class="workflow-label">Reference Grounded Contract Validation</span><h3>Follow the implementation across boundaries.</h3>
+          <div><span class="workflow-label">Reference Grounded Contract Validation</span><h3>Check the connected delivery, not just the new call.</h3>
             <div class="migration-flow" aria-label="Required integration path">
-              <div class="flow-node"><span>Entry</span><strong>Existing decision pipeline</strong></div>
+              <div class="flow-node"><span>Input</span><strong>Final PRD + existing repository → coding agent → candidate patch</strong></div>
               <div class="flow-connector" aria-hidden="true">↓</div>
-              <div class="flow-paths"><div><span class="flow-tag">Unified enabled</span><strong>New service → separate result → new conversion</strong></div><div><span class="flow-tag">Unified disabled</span><strong>Existing legacy query and conversion</strong></div></div>
+              <div class="flow-paths"><div><span class="flow-tag">Unified service enabled</span><strong>New query → dedicated result → separate conversion</strong></div><div><span class="flow-tag">Unified service disabled</span><strong>Legacy query → legacy conversion</strong></div></div>
               <div class="flow-connector" aria-hidden="true">↓</div>
-              <div class="flow-node flow-merge"><span>Preserve alongside either path</span><strong>Unrelated source contributions</strong></div>
+              <div class="flow-node flow-merge"><span>Required in either branch</span><strong>Append independent source results</strong></div>
               <div class="flow-connector" aria-hidden="true">↓</div>
-              <div class="flow-node flow-output"><span>Exit</span><strong>Placement response with the required filtering and ordering</strong></div>
+              <div class="flow-node flow-output"><span>Customer-facing output</span><strong>Correct claim / grant / use behavior for each page</strong></div>
             </div>
-            <p>A declared client is one piece. Evidence must also show the live call path, the returned data, and the placement-specific behavior.</p>
+            <p class="workflow-reconcile"><strong>Output → Cited point verdicts and a weighted score.</strong> For CP-14, the evaluator checks that new results take priority, independent results can still be appended, and no global early return discards them. The coding agent receives the PRD and repository; Code Points remain evaluator inputs.</p>
           </div>
         </article>
         <article class="workflow-step">
           <span class="workflow-number">04</span>
-          <div><span class="workflow-label">Symptom–Signal Attribution</span><h3>Make every review question traceable.</h3>
+          <div><span class="workflow-label">Symptom–Signal Attribution</span><h3>Explain exactly what an incomplete delivery would miss.</h3>
             <div class="real-checks">
-              <div><span>CP-03 · Reachability</span><strong>Does the decision entry actually call the new service?</strong><p>Follow configuration into the active query branch.</p></div>
-              <div><span>CP-14 · Coexistence</span><strong>Do unrelated results survive conversion?</strong><p>Inspect source selection and any early-return branch.</p></div>
-              <div><span>CP-17 · Compatibility</span><strong>Does discovery keep filtering, deduplication, and sorting?</strong><p>Trace the new conversion through the existing response path.</p></div>
+              <div><span>Acceptance gap</span><strong>The new service works, but another source disappears.</strong><p>This would violate CP-14 even if the new query succeeds.</p></div>
+              <div><span>Code evidence</span><strong>Inspect the merge and early-return branches.</strong><p>Locate where independent results stop reaching the response.</p></div>
+              <div><span>Trajectory evidence</span><strong>Check whether the agent inspected those branches.</strong><p>Execution records help distinguish an overlooked connection from an incomplete implementation.</p></div>
             </div>
-            <p class="workflow-reconcile">An unmet contract identifies <strong>which behavior needs attention</strong>. Code evidence and execution traces then guide inspection of the relevant branch.</p>
+            <p class="workflow-reconcile"><strong>Output → A traceable diagnosis.</strong> The requirement, implementation evidence, and agent behavior point to a concrete place to investigate. This is a review scenario, not a claimed failure or score for this task.</p>
           </div>
         </article>
       </div>
-      <p class="example-provenance">Adapted from a real benchmark task. Business labels are public aliases. The opening uses translated original conversation excerpts; customer situations show required behavior. <a href="https://github.com/TianqiLiu1/PACE-Bench/tree/main/examples/anonymized/legacy_source_migration">Read the PRD and all 17 contracts ↗</a></p>
+      <p class="example-provenance">An anonymized real task: migration document + initial request + later clarifications. Business labels are public aliases. The <a href="https://github.com/TianqiLiu1/PACE-Bench/tree/main/examples/anonymized/legacy_source_migration">released example</a> includes the conversation, final PRD, all 17 contracts, and a runnable rewritten code context—not original business code.</p>
     </section>
 
     <section class="section section-citation" id="cite">
