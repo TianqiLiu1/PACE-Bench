@@ -640,3 +640,13 @@ section[id]{scroll-margin-top:110px}
 .case-contract p{margin-bottom:12px;color:#234f70}
 .contract-field{display:inline-block;font:.72rem/1.5 ui-monospace,SFMono-Regular,monospace;color:#416a87;margin:5px 14px 0 0}
 @media(max-width:690px){.case-brief{margin-left:48px;padding:18px 16px}.case-contract{padding:16px}.workflow-step p,.case-brief p{overflow-wrap:anywhere}}
+
+/* Official institution marks, kept proportional above the project introduction. */
+.institution-logos{display:flex;align-items:center;gap:24px;justify-content:center;margin:0 0 34px;min-height:62px}
+.institution-zju{display:flex;align-items:center;gap:11px;color:#fff;font:600 1.1rem/1.2 var(--display);text-align:left}
+.zju-seal{display:block;position:relative;width:62px;height:62px;overflow:hidden;border-radius:50%;flex:none}
+.zju-seal img{position:absolute;width:112px;height:89px;max-width:none;left:-23px;top:-15px}
+.institution-divider{height:38px;width:1px;background:rgba(255,255,255,.25)}
+.institution-taotian{display:block;width:214px;height:48px;overflow:hidden;flex:none}
+.institution-taotian img{display:block;width:330px;height:48px;max-width:none}
+@media(max-width:690px){.institution-logos{gap:14px;margin-bottom:26px;min-height:48px}.institution-zju{gap:8px;font-size:.85rem}.zju-seal{width:45px;height:45px}.zju-seal img{width:81px;height:64.5px;left:-17px;top:-11px}.institution-divider{height:28px}.institution-taotian{width:151px;height:34px}.institution-taotian img{width:234px;height:34px}}

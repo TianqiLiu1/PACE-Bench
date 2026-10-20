@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SELF = Path(__file__).resolve()
 TEXT_SUFFIXES = {".py", ".md", ".json", ".jsonl", ".patch", ".toml", ".txt", ".csv", ".html", ".css", ".js"}
 PUBLIC_IMAGES = {
+    "website/assets/zhejiang-university.png",
+    "website/assets/taotian-group.png",
     "docs/figures/method_overview.png",
     "docs/figures/case_profile.png",
     "docs/figures/weighted_loss.png",
