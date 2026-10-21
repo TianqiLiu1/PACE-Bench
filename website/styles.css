@@ -650,3 +650,13 @@ section[id]{scroll-margin-top:110px}
 .institution-taotian{display:block;width:214px;height:48px;overflow:hidden;flex:none}
 .institution-taotian img{display:block;width:330px;height:48px;max-width:none}
 @media(max-width:690px){.institution-logos{gap:14px;margin-bottom:26px;min-height:48px}.institution-zju{gap:8px;font-size:.85rem}.zju-seal{width:45px;height:45px}.zju-seal img{width:81px;height:64.5px;left:-17px;top:-11px}.institution-divider{height:28px}.institution-taotian{width:151px;height:34px}.institution-taotian img{width:234px;height:34px}}
+
+/* Make the project name and publication resources clear in the opening. */
+.wordmark{font-size:1.3rem}
+.wordmark-light{font-weight:700}
+.hero-lead .hero-brand{font-size:1.2em;font-weight:800;color:#d4e9ff;letter-spacing:-.025em}
+.hero-resources{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 28px;margin:17px auto 0;max-width:820px}
+.hero-resources a{color:#d4e9ff;font-size:.82rem;line-height:1.6;text-decoration:none;border-bottom:1px solid rgba(167,211,255,.35);overflow-wrap:anywhere}
+.hero-resources a:hover{color:#fff;border-color:#fff}
+.hero-resources span{font-weight:800;color:#fff;margin-right:5px}
+@media(max-width:690px){.hero-resources{gap:10px}.hero-resources a{font-size:.76rem}.wordmark{font-size:1.2rem}}
